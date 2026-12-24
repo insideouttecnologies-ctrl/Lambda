@@ -13,9 +13,9 @@ O frontend web React/Vite fica em `../lambda-chat-interface/` e usa esta API par
 
 ## Preparação
 
-1. No phpMyAdmin do XAMPP, crie a base `lambda_ai` com collation `utf8mb4_unicode_ci` (ou execute `CREATE DATABASE lambda_ai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`). O usuário configurado precisa de permissão para criar tabelas.
-2. Na pasta `api_server`, copie `.env.example` para `.env` e ajuste `DATABASE_URL` para as credenciais do seu MySQL. Exemplo com senha: `mysql+pymysql://root:SENHA@127.0.0.1:3306/lambda_ai?charset=utf8mb4`.
-3. Substitua `JWT_SECRET_KEY` por uma chave aleatória forte (pelo menos 32 caracteres; pode gerar com `python -c "import secrets; print(secrets.token_urlsafe(48))"`). O servidor recusa iniciar com o valor de exemplo ou uma chave curta.
+1. Use uma base MySQL já provisionada ou crie uma no XAMPP. O usuário configurado precisa de permissão para criar tabelas.
+2. Na pasta `api_server`, copie `.env.example` para `.env`. O exemplo contém host, porta, base e usuário do banco remoto, mas não a senha: substitua `SUBSTITUA_A_SENHA` apenas no `.env` local. Não publique nem envie esse arquivo.
+3. Substitua `JWT_SECRET_KEY` no `.env` por uma chave aleatória forte (pelo menos 32 caracteres; pode gerar com `python -c "import secrets; print(secrets.token_urlsafe(48))"`). O servidor recusa iniciar com o valor de exemplo ou uma chave curta.
 4. Instale as dependências de `api_server/requirements.txt` no ambiente Python escolhido.
 5. A partir da raiz do repositório, inicie o servidor com `python -m uvicorn app.main:app --app-dir api_server --host 127.0.0.1 --port 8000`. Também é possível executar diretamente `python api_server/app/main.py`.
 
