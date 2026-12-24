@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+api_server/.env
+
+# Interfaces desktop/web são artefatos locais e não entram no repositório.
+/lambda_interface/
+/lambda-chat-interface/
+
+# Pesos, adaptadores e caches de modelos; Docker baixa/gera estes arquivos no volume local.
+/models/
+/.cache/
+/node_modules/

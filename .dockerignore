@@ -1,0 +1,13 @@
+.git/
+.venv/
+**/__pycache__/
+**/*.pyc
+lambda_interface/
+lambda-chat-interface/
+models/
+node_modules/
+**/node_modules/
+**/.cache/
+**/dist/
+**/build/
+*.log
